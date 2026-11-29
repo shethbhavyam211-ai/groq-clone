@@ -12,11 +12,17 @@ interface UIMessage {
   content: string;
   metrics?: { speed: number; ttft: number; promptTokens: number; completionTokens: number; totalTime: number };
 }
+interface PlaygroundPageProps {
+  initialModel?: string;
+}
 
-export const PlaygroundPage: React.FC = () => {
+export const PlaygroundPage: React.FC<PlaygroundPageProps> = ({ initialModel }) => {
+// eexport const PlaygroundPage: React.FC<PlaygroundPageProps> = ({ initialModel }) => {
+x// port const PlaygroundPage: React.FC <PlaygroundPageProps>= () => {{ initialModel }
   const { apiKey, models, modelsLoading } = useGroq();
   const [activeSubTab, setActiveSubTab] = useState<'chat' | 'studio'>('chat');
-  const [model, setModel] = useState('');
+const [model, setModel] = useState(initialModel || '');
+//   const [model, setModel] = useState('');initialModel || 
   const [systemPrompt, setSystemPrompt] = useState('');
   const [userPrompt, setUserPrompt] = useState('');
   const [showCode, setShowCode] = useState(false);
@@ -164,7 +170,8 @@ export const PlaygroundPage: React.FC = () => {
   }, [messages]);
 
   const getCodeSnippet = () => {
-    const lastUserMsg = userPrompt || messages.findLast(m => m.role === 'user')?.content || 'Hello!';
+ const lastUserMsg = userPrompt || [...messages].reverse().find((m: UIMessage) => m.role === 'user')?.content || 'Hello!';
+//    const lastUserMsg = userPrompt || messages.findLast(m => m.role === 'user')?.content || 'Hello!';
     if (codeLang === 'python') {
       return `from groq import Groq
 
