@@ -6,6 +6,7 @@ import confetti from 'canvas-confetti';
 
 interface HomePageProps {
   onNavigate: (tab: string, meta?: any) => void;
+  onOpenMicroSlatsModal: () => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
